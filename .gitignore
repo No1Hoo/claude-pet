@@ -1,0 +1,5 @@
+node_modules/
+*.webp
+*.png
+pets/
+.DS_Store

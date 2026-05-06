@@ -1,0 +1,23 @@
+{
+  "name": "claude-pet-runtime",
+  "version": "0.1.0",
+  "description": "Claude Code 桌面宠物运行时",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "ELECTRON_DISABLE_SANDBOX=1 electron .",
+    "restart": "bash scripts/restart.sh",
+    "stop": "pkill -9 -f 'claude-pet-runtime.*electron' 2>/dev/null; echo 'Pet stopped'",
+    "install-hooks": "node src/install-hooks.js",
+    "test-hook": "echo '{\"hook_event_name\":\"UserPromptSubmit\"}' | node src/hook.js",
+    "idle": "node src/hook.js --state idle",
+    "running": "node src/hook.js --state running",
+    "waiting": "node src/hook.js --state waiting",
+    "failed": "node src/hook.js --state failed",
+    "review": "node src/hook.js --state review",
+    "waving": "node src/hook.js --state waving",
+    "jumping": "node src/hook.js --state jumping"
+  },
+  "dependencies": {
+    "electron": "^35"
+  }
+}
